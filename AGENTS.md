@@ -12,6 +12,8 @@ Technical guidance for AI coding agents working in this repository.
 .
 ├── .gitignore
 ├── AGENTS.md           # This file
+├── CHANGELOG.md        # User-facing change history (Keep a Changelog)
+├── LICENSE             # MIT License
 ├── README.md           # User-facing technical documentation
 ├── logs/               # Auto-created runtime log output (gitignored)
 └── scan_for_bloat.py   # Complete CLI implementation

@@ -1,5 +1,10 @@
 # ScanForBloat
 
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/downloads/)
+[![Platform: Linux | macOS](https://img.shields.io/badge/platform-Linux%20%7C%20macOS-lightgrey.svg)](#requirements)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Mode: Read-Only](https://img.shields.io/badge/mode-read--only-brightgreen.svg)](#features)
+
 A read-only Python CLI utility that scans directories, global package/browser caches, LLM/ML model stores, Docker/Podman resources, and Linux system caches—classifying every finding into a 4-tier removal safety framework and saving timestamped reports.
 
 ## Features
@@ -14,6 +19,7 @@ A read-only Python CLI utility that scans directories, global package/browser ca
 ## Requirements
 
 - **Python 3.9+** (uses `pathlib.Path.is_relative_to`)
+- **Platform:** Full support on **Linux** (Ubuntu/Debian gets full `--system` coverage including APT & Snap; other systemd/XDG distros skip unavailable tools cleanly). Core scans, `--models`, and `--docker`/`--podman` also work on **macOS** (global `--caches` targets `~/.cache`, not `~/Library/Caches`; `--system` is Linux-only).
 - **Optional CLIs:** `docker` (`--docker`), `podman` (`--podman`), `journalctl` / `snap` / `flatpak` (`--system`)
 
 ## Repository Structure
@@ -22,6 +28,8 @@ A read-only Python CLI utility that scans directories, global package/browser ca
 .
 ├── .gitignore
 ├── AGENTS.md           # Technical reference, invariants, and 4-tier log evaluation guide
+├── CHANGELOG.md        # User-facing change history (Keep a Changelog)
+├── LICENSE             # MIT License
 ├── README.md           # Project overview and usage guide
 ├── logs/               # Auto-created directory for timestamped scan reports (gitignored)
 └── scan_for_bloat.py   # Standalone CLI entrypoint
@@ -189,3 +197,11 @@ logs/scan_for_bloat_<YYYYMMDD_HHMMSS>.<log|json|csv|sh>
 ```
 
 The `logs/` directory is resolved relative to `scan_for_bloat.py` (override with `--log-dir`, or skip with `--no-log`).
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for a summary of notable changes.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
