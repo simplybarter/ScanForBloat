@@ -1,0 +1,34 @@
+# Logs & generated scan reports
+logs/
+*.log
+scan_for_bloat_*.json
+scan_for_bloat_*.csv
+scan_for_bloat_*.sh
+
+# Environment files
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
